@@ -44,6 +44,7 @@ header h1{font-size:44px}
 @keyframes slide{from{opacity:0;translate:var(--from) 0}}
 </style>
 <header class="row"><h1>Bulking ma yi</h1><label class="mute">Meta <select id="goal" aria-label="Días por semana"></select></label></header>
+<button type="button" id="beerBtn">🍺 Modo Bulking Beer</button>
 <p id="status" class="mute" role="status">Cargando tus datos…</p>
 <style>
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
@@ -220,6 +221,43 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
 .ach .bar{height:6px;margin-top:4px}
 </style>
 <section id="logros" class="card" hidden><h2 id="achTitle">Logros</h2><div id="achs" style="display:flex;flex-direction:column;gap:14px"></div></section>
+<style>
+#beer{display:none}
+body.beer{--wine:#6e4708;--red:#d99a2b;--blue:#f0b94a;--yellow:#f7d27a;--bg:#140f07;--card:#20180b;--line:#44341a}
+body.beer main>:not(header):not(#beerBtn):not(#beer){display:none!important}
+body.beer header label{display:none}
+body.beer #beer{display:flex;flex-direction:column;gap:14px}
+.drinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.drinks button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}
+.drinks span{font-weight:400;font-size:13px;color:var(--mute)}
+#custom{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#custom label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px;min-width:0}
+#custom input{width:100%;color:var(--ink)}
+#custom button{grid-column:1/-1}
+#drinkList{list-style:none;margin:0;padding:0}
+#drinkList li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
+</style>
+<div id="beer">
+  <section class="card">
+    <div class="tiles">
+      <div><div class="big" id="bKcal">0</div><div class="mute" id="bKcalL">kcal hoy</div></div>
+      <div><div class="big" id="bUbe">0</div><div class="mute">unidades de alcohol</div></div>
+      <div><div class="big" id="bWeek">0</div><div class="mute">kcal esta semana</div></div>
+    </div>
+    <p class="mute" id="bShare"></p>
+  </section>
+  <section class="card">
+    <div class="row"><h2>Apunta una bebida</h2><select id="bWhen" aria-label="Día"><option value="0">Hoy</option><option value="1">Ayer</option></select></div>
+    <div class="drinks" id="drinks"></div>
+    <form id="custom">
+      <label>Cantidad (ml)<input id="bMl" type="number" inputmode="numeric" min="10" max="2000" required></label>
+      <label>Graduación %<input id="bAbv" type="number" inputmode="decimal" min="0" max="80" step="0.1" required></label>
+      <button>Añadir otra bebida</button>
+    </form>
+    <ul id="drinkList"></ul>
+  </section>
+  <section class="card"><h2>Kcal en bebidas</h2><svg class="weeks" id="bChart" viewBox="0 0 320 120" role="img"></svg><p class="mute">Últimas 8 semanas. Cifras aproximadas; las de una bebida propia cuentan solo el alcohol, sin azúcar ni mezcla. Una unidad son 10 g de alcohol.</p></section>
+</div>
 </main>
 
 <style>
@@ -252,7 +290,7 @@ function persist(id){
 }
 const day=s=>days[s]||{date:s,went:false,sets:[],bw:null};
 function put(d){
-  if(!d.went&&!d.sets.length&&d.bw==null)delete days[d.date];else days[d.date]=d;
+  if(!d.went&&!d.sets.length&&d.bw==null&&!d.drinks?.length)delete days[d.date];else days[d.date]=d;
   persist(d.date);render();
 }
 
@@ -821,6 +859,7 @@ function render(){
     txt.append(el('strong',name),el('div',done?desc+' · Conseguido':`${desc} · ${num(Math.floor(v))} de ${num(target)}`,'mute'));
     if(!done){const bar=el('div',null,'bar'),i=el('i');i.style.width=v/target*100+'%';bar.append(i);txt.append(bar)}
     row.append(disc,txt);return row}));
+  drinksRender();
   $('achTitle').textContent=`Logros ${got}/${ACH.length}`;
   if(ready){const fresh=unlocked?now.filter(n=>!unlocked.has(n)):[];if(fresh.length)toast('Logro desbloqueado: '+fresh.join(', '));unlocked=new Set([...(unlocked||[]),...now])}
   for(const id of['resumen','hoy','progreso','logros'])$(id).hidden=id!==tab;
@@ -915,7 +954,7 @@ function clean(x){
   for(const [k,d] of Object.entries(x.days)){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(d.sets))throw 0;
     for(const e of d.sets)if(typeof e.ex!=='string'||!(e.cardio?n(e.min):n(e.kg)&&n(e.reps)&&n(e.n)))throw 0;
-    out[k]={date:k,went:!!d.went,sets:d.sets,bw:n(d.bw)?d.bw:null,dur:n(d.dur)?d.dur:null};
+    out[k]={date:k,went:!!d.went,sets:d.sets,bw:n(d.bw)?d.bw:null,dur:n(d.dur)?d.dur:null,drinks:(Array.isArray(d.drinks)?d.drinks:[]).filter(x=>x&&typeof x.name==='string'&&n(x.ml)&&n(x.abv)&&n(x.kcal))};
   }
   const p=x.profile,ok=p&&n(p.height)&&n(p.age)&&n(p.act)&&(p.sex==='h'||p.sex==='m');
   return{days:out,goal:n(x.goal)&&x.goal>=0&&x.goal<=7?x.goal:0,profile:ok?p:null};
@@ -930,6 +969,39 @@ $('bkFile').onchange=async()=>{
   try{({days,goal,profile}=clean(JSON.parse(await f.text())));unlocked=null;persist('config');render();toast('Datos restaurados')}
   catch(e){toast('Ese archivo no es una copia de Bulking ma yi')}
   armed=false;$('bkLoad').textContent='Restaurar desde un archivo';$('bkFile').value='';
+};
+// [nombre, ml, graduación, kcal aproximadas]
+const DRINKS=[['Caña',200,5,85],['Tercio',330,5,140],['Pinta',500,5,215],['Cerveza sin alcohol',330,0,70],['Copa de vino',150,13,125],['Tinto de verano',330,6,150],['Cubata',250,8,195],['Chupito',40,40,90]];
+const grams=x=>x.ml*x.abv/100*.789;
+function drinksRender(){
+  const when=addDays(today(),-$('bWhen').value),list=day(when).drinks||[],now=monday(today());
+  const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0),week=w=>sum(Object.values(days).filter(d=>monday(d.date)===w).flatMap(d=>d.drinks||[]),x=>x.kcal);
+  const kcal=sum(list,x=>x.kcal);
+  $('bKcal').textContent=num(kcal);$('bKcalL').textContent=$('bWhen').value==='1'?'kcal ayer':'kcal hoy';
+  $('bUbe').textContent=num(Math.round(sum(list,grams)/10*10)/10);
+  $('bWeek').textContent=num(week(now));
+  const w=weightOn(when);
+  $('bShare').textContent=kcal&&w!=null&&profile?`Equivale a un ${Math.round(kcal/((10*w+6.25*profile.height-5*profile.age+(profile.sex==='h'?5:-161))*profile.act)*100)} % de lo que gastas en un día sin entrenar.`:'';
+  $('drinkList').replaceChildren(...list.map((x,i)=>{
+    const li=el('li'),b=el('button','✕');b.type='button';b.setAttribute('aria-label','Borrar '+x.name);
+    b.onclick=()=>{const c=structuredClone(day(when));c.drinks.splice(i,1);put(c)};
+    li.append(el('span',`${x.name}: ${num(x.ml)} ml · ${num(x.abv)} % · ${x.kcal} kcal`),b);return li}));
+  weekBars($('bChart'),Array.from({length:8},(_,i)=>week(addDays(now,-7*(7-i)))));
+}
+function addDrink(name,ml,abv,kcal){
+  if(!ready)return;
+  const d=structuredClone(day(addDays(today(),-$('bWhen').value)));
+  (d.drinks=d.drinks||[]).push({name,ml,abv,kcal});put(d);toast(`${name}: ${kcal} kcal`);
+}
+$('drinks').replaceChildren(...DRINKS.map(([name,ml,abv,kcal])=>{
+  const b=el('button',name);b.type='button';b.append(el('span',`${ml} ml · ${kcal} kcal`));b.onclick=()=>addDrink(name,ml,abv,kcal);return b}));
+$('custom').onsubmit=e=>{e.preventDefault();const ml=+$('bMl').value,abv=+$('bAbv').value;addDrink('Otra bebida',ml,abv,Math.round(grams({ml,abv})*7));$('bMl').value=$('bAbv').value=''};
+$('bWhen').onchange=drinksRender;
+$('beerBtn').onclick=()=>{
+  const on=document.body.classList.toggle('beer');
+  $('beerBtn').textContent=on?'🏋️ Volver al gym':'🍺 Modo Bulking Beer';
+  document.querySelector('h1').textContent=on?'Bulking Beer':'Bulking ma yi';
+  render();scrollTo(0,0);
 };
 backupInfo();
 navigator.storage?.persist?.();
