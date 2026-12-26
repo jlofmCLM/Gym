@@ -3,18 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14181c">
+<meta name="theme-color" content="#120c0e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Carga la barra</title>
+<title>Bulking ma yi</title>
 <meta name="claude:search" content="Diario de gimnasio gamificado en español, con panel de resumen. Marcas los días que vas, apuntas pesos y cardio y ganas XP, rachas semanales y logros. Cada día de la semana añade un disco a una barra olímpica.">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Barra que se carga arriba; debajo, registro, progreso y logros en pestañas */
-:root{--bg:#e9ecee;--card:#fff;--ink:#14181c;--mute:#5a646d;--line:#d3d9de;--red:#c8202f;--blue:#1c55b8;--yellow:#e8ab00;--green:#1d8a4a;--disp:'Big Shoulders Display',Impact,sans-serif;--body:'Archivo',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111416;--card:#1b2024;--ink:#eef1f3;--mute:#9aa5ae;--line:#2e363d;--red:#ff5560;--blue:#5b92f0;--yellow:#ffc62b;--green:#3fc478;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111416;--card:#1b2024;--ink:#eef1f3;--mute:#9aa5ae;--line:#2e363d;--red:#ff5560;--blue:#5b92f0;--yellow:#ffc62b;--green:#3fc478;color-scheme:dark}
+:root{--bg:#120c0e;--card:#1d1417;--ink:#f4ecee;--mute:#b39da3;--line:#3b282e;--wine:#7b1a32;--red:#cb3a5f;--blue:#e47d93;--yellow:#e3ad55;--green:#d9c3a0;--disp:'Big Shoulders Display',Impact,sans-serif;--body:'Archivo',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
 main{max-width:520px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:14px}
@@ -27,8 +25,8 @@ button,input,select{font:inherit;color:inherit;border:1px solid var(--line);bord
 button{cursor:pointer;font-weight:700}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.primary{background:var(--red);border-color:var(--red);color:#fff;font:900 24px var(--disp);padding:14px}
-.done{background:var(--green);border-color:var(--green);color:#fff}
+.primary{background:var(--wine);border-color:var(--red);color:#fff;font:900 24px var(--disp);padding:14px}
+.done{background:var(--card);border-color:var(--yellow);color:var(--yellow)}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
 [hidden]{display:none!important}
 </style>
@@ -45,12 +43,12 @@ header h1{font-size:44px}
 .plate{animation:slide .45s ease-out}
 @keyframes slide{from{opacity:0;translate:var(--from) 0}}
 </style>
-<header class="row"><h1>Carga la barra</h1><label class="mute">Meta <select id="goal" aria-label="Días por semana"></select></label></header>
+<header class="row"><h1>Bulking ma yi</h1><label class="mute">Meta <select id="goal" aria-label="Días por semana"></select></label></header>
 <p id="status" class="mute" role="status">Cargando tus datos…</p>
 <style>
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 nav button{padding:10px 2px;font-size:14px}
-nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:var(--red)}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .fields label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px;min-width:0}
 .fields input{width:100%;color:var(--ink);font-size:18px}
@@ -59,8 +57,8 @@ nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-co
 #sets button{border:0;color:var(--mute);padding:6px 10px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal button{padding:8px 0;border-radius:8px;font-weight:600;font-variant-numeric:tabular-nums}
-.cal button.went{background:var(--green);border-color:var(--green);color:#fff}
-.cal button.sel{outline:3px solid var(--blue)}
+.cal button.went{background:var(--wine);border-color:var(--red);color:#fff}
+.cal button.sel{outline:3px solid var(--yellow)}
 </style>
 <nav role="tablist"><button data-tab="resumen">Resumen</button><button data-tab="hoy">Entreno</button><button data-tab="progreso">Progreso</button><button data-tab="logros">Logros</button></nav>
 
@@ -145,7 +143,7 @@ nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-co
   <style>
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .chips button{padding:8px 4px;font-size:14px}
-.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--wine);color:#fff;border-color:var(--red)}
 #gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #gallery button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:12px;font-weight:600;line-height:1.2}
 #gallery button[aria-pressed="true"]{outline:3px solid var(--red)}
@@ -671,8 +669,8 @@ function drawLine(node,pts,empty){
   const t0=date(pts[0].date),span=date(pts.at(-1).date)-t0;
   const X=p=>span?44+(date(p.date)-t0)/span*262:175,Y=v=>hi===lo?68:118-(v-lo)/(hi-lo)*100;
   for(const v of new Set([lo,hi]))node.append(svg('line',{x1:40,x2:312,y1:Y(v),y2:Y(v),stroke:'var(--line)'}),svg('text',{x:34,y:Y(v)+4,'text-anchor':'end'},num(v)));
-  node.append(svg('polyline',{points:pts.map(p=>X(p)+','+Y(p.v)).join(' '),fill:'none',stroke:'var(--blue)','stroke-width':3}));
-  for(const p of pts)node.append(svg('circle',{cx:X(p),cy:Y(p.v),r:4,fill:'var(--blue)'}));
+  node.append(svg('polyline',{points:pts.map(p=>X(p)+','+Y(p.v)).join(' '),fill:'none',stroke:'var(--yellow)','stroke-width':3}));
+  for(const p of pts)node.append(svg('circle',{cx:X(p),cy:Y(p.v),r:4,fill:'var(--yellow)'}));
   const short={day:'numeric',month:'short'};
   node.append(svg('text',{x:44,y:142},fmt(pts[0].date,short)));
   if(span)node.append(svg('text',{x:306,y:142,'text-anchor':'end'},fmt(pts.at(-1).date,short)));
@@ -686,11 +684,11 @@ function weekBars(node,values,target){
   const top=Math.max(target||0,...values,1),now=monday(today());
   values.forEach((v,i)=>{
     const x=8+i*39,h=v/top*78,w=addDays(now,-7*(7-i));
-    node.append(svg('rect',{x,y:98-Math.max(h,2),width:28,height:Math.max(h,2),rx:4,fill:!v?'var(--line)':target&&v>=target?'var(--green)':'var(--blue)'}),
+    node.append(svg('rect',{x,y:98-Math.max(h,2),width:28,height:Math.max(h,2),rx:4,fill:!v?'var(--line)':target&&v>=target?'var(--yellow)':'var(--blue)'}),
       svg('text',{x:x+14,y:112,'text-anchor':'middle'},fmt(w,{day:'numeric',month:'numeric'})));
     if(v)node.append(svg('text',{x:x+14,y:93-h,'text-anchor':'middle'},num(v)));
   });
-  if(target)node.append(svg('line',{x1:4,x2:316,y1:98-target/top*78,y2:98-target/top*78,stroke:'var(--red)','stroke-width':1.5,'stroke-dasharray':'5 4'}));
+  if(target)node.append(svg('line',{x1:4,x2:316,y1:98-target/top*78,y2:98-target/top*78,stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'5 4'}));
   node.setAttribute('aria-label','Por semana: '+values.join(', '));
 }
 
@@ -907,7 +905,7 @@ function backupInfo(){
 }
 $('bkSave').onclick=()=>{
   const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({days,goal,profile})],{type:'application/json'}));
-  a.download=`carga-la-barra-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  a.download=`bulking-ma-yi-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   try{localStorage.setItem('gym-copia',today())}catch(e){}backupInfo();toast('Copia guardada en Descargas');
 };
 // solo se aceptan datos con la forma esperada
@@ -930,7 +928,7 @@ $('bkLoad').onclick=()=>{
 $('bkFile').onchange=async()=>{
   const f=$('bkFile').files[0];if(!f)return;
   try{({days,goal,profile}=clean(JSON.parse(await f.text())));unlocked=null;persist('config');render();toast('Datos restaurados')}
-  catch(e){toast('Ese archivo no es una copia de Carga la barra')}
+  catch(e){toast('Ese archivo no es una copia de Bulking ma yi')}
   armed=false;$('bkLoad').textContent='Restaurar desde un archivo';$('bkFile').value='';
 };
 backupInfo();

@@ -1,13 +1,13 @@
 {
- "name": "Carga la barra",
- "short_name": "La barra",
+ "name": "Bulking ma yi",
+ "short_name": "Bulking ma yi",
  "lang": "es",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#111416",
- "theme_color": "#14181c",
+ "background_color": "#120c0e",
+ "theme_color": "#120c0e",
  "icons": [
   {
    "src": "icon-192.png",
