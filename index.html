@@ -354,6 +354,7 @@ const MACHINES=[
 ['Curl femoral',2,'Cadera pegada al banco. Lleva los talones hacia el glúteo.',['pad:14,66 82,66','f:30,66 30,94','f:70,66 70,94','b:28,59 56,59 80,61','b:28,59 24,70 14,72'],['b:80,61 106,61|80,61 90,36','m:102,56 108,56|92,30 98,34'],'18,52|18,52'],
 ['Press de pecho',2,'Hombros atrás contra el respaldo. Empuja sin despegarlos.',['pad:30,30 30,70 50,70','f:40,70 40,94','f:96,94 96,12 84,12','b:38,66 36,41','b:38,66 60,66 60,92'],['b:36,41 26,55 48,47|36,41 56,46 76,42','m:84,12 48,47|84,12 76,42'],'37,30|37,30'],
 ['Contractora',2,'Junta los brazos apretando el pecho y vuelve despacio.',['pad:44,72 76,72','f:60,72 60,94','b:46,92 48,72 60,66 72,72 74,92','b:60,66 60,38'],['b:30,26 34,46 60,41 86,46 90,26|55,42 46,54 60,41 74,54 65,42','m:30,20 30,34|55,36 55,49','m:90,20 90,34|65,36 65,49'],'60,27|60,27'],
+['Fondos en máquina',2,'Codos pegados al cuerpo. Empuja hacia abajo sin encoger los hombros.',['f:18,60 18,94','pad:34,40 34,68','pad:36,71 54,71','f:45,73 45,94','b:44,68 66,69 68,92','b:44,68 42,42'],['b:42,42 28,50 46,54|42,42 45,58 49,75','m:18,60 46,54|18,60 49,75'],'43,31|43,31'],
 ['Press de hombro',2,'Espalda en el respaldo. Sube sin encoger el cuello.',['f:16,94 16,30','pad:31,38 31,68','pad:34,72 54,72','f:44,74 44,94','b:40,67 64,68 64,92','b:40,67 38,43'],['b:38,43 46,56 50,40|38,43 49,28 49,12','m:16,30 50,40|16,30 49,12'],'37,31|37,31'],
 ['Máquina de abdominales',2,'Enrolla el tronco con el abdomen, sin tirar con los brazos.',['f:18,94 18,40','pad:32,71 56,71','f:44,73 44,94','b:42,66 66,66 66,90'],['b:42,66 38,53 38,40|42,66 45,51 58,46','b:38,40 49,51 46,36|58,46 67,59 70,44','c:18,40 46,36|18,40 70,44','m:43,34 50,38|67,42 74,46'],'39,29|65,38'],
 ['Aductores',2,'Cierra las piernas despacio y controla la vuelta.',['pad:46,69 74,69','f:60,71 60,94','b:60,64 60,38','b:46,66 50,52 60,42 70,52 74,66'],['b:26,90 30,66 60,64 90,66 94,90|48,92 50,68 60,64 70,68 72,92','m:36,59 36,73|56,61 56,75','m:84,59 84,73|64,61 64,75'],'60,27|60,27'],
@@ -376,7 +377,7 @@ const AREA={Pecho:['press de pecho','press banca','contractora','cruce de poleas
   Espalda:['jalón al pecho','remo en polea','remo en máquina','dominadas asistidas','lumbar en máquina','remo con barra','peso muerto','pájaros en máquina'],
   Piernas:['prensa de piernas','extensión de cuádriceps','curl femoral','aductores','gemelos en máquina','sentadilla en multipower','sentadilla'],
   'Glúteo':['patada de glúteo','abductores','hip thrust'],Hombro:['press de hombro','press militar','face pull'],
-  Brazos:['tríceps en polea','bíceps en polea','bíceps en máquina','curl de bíceps'],Abdomen:['máquina de abdominales']};
+  Brazos:['tríceps en polea','bíceps en polea','bíceps en máquina','curl de bíceps','fondos en máquina'],Abdomen:['máquina de abdominales']};
 const byName=k=>MACHINES.find(m=>m[0].toLowerCase()===k);
 const assisted=k=>byName(k)?.[1]===1;
 let group=0,shown='';
@@ -420,7 +421,7 @@ const MUSCLES={
 'Aductores':[['60,64','30,66',.15,.85],['60,64','90,66',.15,.85]],'Abductores':[['60,64','50,68',0,1],['60,64','70,68',0,1]],
 'Remo en máquina':[['40,67','50,44',.35,.95]],'Pájaros en máquina':[['60,40','46,48',0,.6],['60,40','74,48',0,.6]],
 'Gemelos en máquina':[['54,88','55,70',.2,1]],'Sentadilla en multipower':[['64,73','60,54',0,1]],
-'Lumbar en máquina':[['44,65','46,51',0,.8]],'Bíceps en máquina':[['42,42','62,55',0,.9]],
+'Lumbar en máquina':[['44,65','46,51',0,.8]],'Fondos en máquina':[['42,42','28,50',0,1]],'Bíceps en máquina':[['42,42','62,55',0,.9]],
 };
 const FRONT=['Cruce de poleas','Dominadas asistidas','Fondos asistidos','Contractora','Aductores','Abductores','Pájaros en máquina'];
 const RIGHT=['Jalón al pecho','Remo en polea','Tríceps en polea','Bíceps en polea','Face pull','Patada de glúteo','Press de pecho'];
