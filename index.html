@@ -15,7 +15,7 @@
 :root{--bg:#120c0e;--card:#1d1417;--ink:#f4ecee;--mute:#b39da3;--line:#3b282e;--wine:#7b1a32;--red:#cb3a5f;--blue:#e47d93;--yellow:#e3ad55;--green:#d9c3a0;--disp:'Big Shoulders Display',Impact,sans-serif;--body:'Archivo',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
-main{max-width:520px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:14px}
+main{max-width:520px;margin:0 auto;padding:16px 16px 48px;display:flex;flex-direction:column;gap:16px}
 h1,h2,.big{font-family:var(--disp);font-weight:900;line-height:1;margin:0;text-wrap:balance}
 h2{font-size:24px}
 p{margin:0}
@@ -43,15 +43,14 @@ header h1{font-size:44px}
 .plate{animation:slide .45s ease-out}
 @keyframes slide{from{opacity:0;translate:var(--from) 0}}
 </style>
-<header class="row"><h1>Bulking ma yi</h1><label class="mute">Meta <select id="goal" aria-label="Días por semana"></select></label></header>
-<button type="button" id="beerBtn">🍺 Modo Bulking Beer</button>
+<header class="row"><h1>Bulking ma yi</h1><button type="button" id="beerBtn" aria-label="Modo Bulking Beer">🍺 Beer</button></header>
 <p id="status" class="mute" role="status">Cargando tus datos…</p>
 <style>
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 nav button{padding:10px 2px;font-size:14px}
 nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:var(--red)}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.fields label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px;min-width:0}
+.fields label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;min-width:0}
 .fields input{width:100%;color:var(--ink);font-size:18px}
 #sets{list-style:none;margin:0;padding:0}
 #sets li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 0;gap:8px}
@@ -72,10 +71,14 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
 .mrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .item{border-top:1px solid var(--line);padding-top:8px}
 </style>
-<div id="resumen" style="display:flex;flex-direction:column;gap:14px">
-<section class="card">
+<div id="resumen" style="display:flex;flex-direction:column;gap:16px">
+<div class="hero" aria-hidden="true"></div>
+<section class="card lead">
   <svg id="barbell" viewBox="0 0 360 110" role="img"></svg>
   <p id="nudge"></p>
+  <button type="button" class="primary" id="go">Apuntar entreno</button>
+</section>
+<section class="card">
   <div class="stats">
     <div><div class="big" id="sStreak">0</div><div class="mute">semanas de racha</div></div>
     <div><div class="big" id="sDays">0</div><div class="mute">días de gym</div></div>
@@ -83,11 +86,11 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
   </div>
   <div class="row mute"><span id="lvl"></span><span id="xp"></span></div>
   <div class="bar"><i id="xpbar"></i></div>
+  <label class="row mute goalrow">Meta semanal<select id="goal" aria-label="Días por semana"></select></label>
 </section>
-  <button type="button" class="primary" id="go">Apuntar entreno</button>
   <style>
   #kform{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  #kform label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px;min-width:0}
+  #kform label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;min-width:0}
   #kform input,#kform select{width:100%;color:var(--ink)}
   #kform .wide{grid-column:1/-1}
   summary{cursor:pointer;font-weight:700;padding:6px 0}
@@ -125,7 +128,7 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
   <section class="card"><h2>Qué has trabajado</h2><div id="muscles" style="display:flex;flex-direction:column;gap:8px"></div><p class="mute">Ejercicios apuntados en los últimos 30 días.</p></section>
   <section class="card"><h2>Últimos entrenos</h2><div id="recent" style="display:flex;flex-direction:column;gap:8px"></div></section>
   <section class="card"><h2>Tus récords</h2><div id="records" style="display:flex;flex-direction:column;gap:8px"></div></section>
-  <section class="card">
+  <section class="card quiet">
     <h2>Copia de seguridad</h2>
     <p class="mute" id="bkInfo"></p>
     <button type="button" id="bkSave">Descargar copia</button>
@@ -134,11 +137,11 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
   </section>
 </div>
 
-<div id="hoy" hidden style="display:flex;flex-direction:column;gap:14px">
+<div id="hoy" hidden style="display:flex;flex-direction:column;gap:16px">
   <section class="card">
     <div class="row"><h2 id="dayTitle">Hoy</h2><button id="backToday" hidden>Volver a hoy</button></div>
     <button id="check" class="primary" disabled>He ido al gym</button>
-    <label class="row mute">Minutos de pesas (opcional)<input id="dur" type="number" inputmode="numeric" min="0" max="300" style="width:90px;color:var(--ink)" disabled></label>
+    <label class="row mute">Minutos de pesas (opcional)<input id="dur" type="number" inputmode="numeric" min="0" max="300" style="color:var(--ink)" disabled></label>
     <p class="mute" id="kSession" hidden></p>
   </section>
   <style>
@@ -148,8 +151,8 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
 .chips button{padding:8px 4px;font-size:14px}
 #gallery small{font-size:10px;font-weight:400;opacity:.7}
 .chips button[aria-pressed="true"]{background:var(--wine);color:#fff;border-color:var(--red)}
-#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#gallery button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:12px;font-weight:600;line-height:1.2}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#gallery button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;font-size:12px;font-weight:600;line-height:1.2}
 #gallery button[aria-pressed="true"]{outline:3px solid var(--red)}
 .draw{width:100%;height:auto;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .draw .f{stroke:var(--mute);stroke-width:3;opacity:.6}
@@ -164,7 +167,7 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
 .draw .r{fill:var(--red)}
 .draw .disc-w{stroke:var(--red);stroke-width:4}
 .draw .p{stroke:var(--mute);stroke-width:2;fill:var(--card)}
-#preview{display:flex;flex-direction:column;gap:6px}
+#preview{display:flex;flex-direction:column;gap:8px}
 </style>
 <section class="card">
   <div class="row"><h2>Ejercicios</h2><button type="button" id="motion"></button></div>
@@ -204,7 +207,7 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
 #chart,#bwchart{width:100%;height:auto}
 #chart text,#bwchart text{fill:var(--mute);font:11px var(--body)}
 </style>
-<div id="progreso" hidden style="display:flex;flex-direction:column;gap:14px">
+<div id="progreso" hidden style="display:flex;flex-direction:column;gap:16px">
   <section class="card">
     <h2>Tu evolución</h2>
     <select id="pick" aria-label="Ejercicio a mostrar"></select>
@@ -224,18 +227,18 @@ nav button[aria-selected="true"]{background:var(--wine);color:#fff;border-color:
 .disc{width:44px;height:44px;border-radius:50%;border:12px solid var(--line)}
 .ach .bar{height:6px;margin-top:4px}
 </style>
-<section id="logros" class="card" hidden><h2 id="achTitle">Logros</h2><div id="achs" style="display:flex;flex-direction:column;gap:14px"></div></section>
+<section id="logros" class="card" hidden><h2 id="achTitle">Logros</h2><div id="achs" style="display:flex;flex-direction:column;gap:16px"></div></section>
 <style>
 #beer{display:none}
 body.beer{--wine:#6e4708;--red:#d99a2b;--blue:#f0b94a;--yellow:#f7d27a;--bg:#140f07;--card:#20180b;--line:#44341a}
 body.beer main>:not(header):not(#beerBtn):not(#beer){display:none!important}
 body.beer header label{display:none}
-body.beer #beer{display:flex;flex-direction:column;gap:14px}
+body.beer #beer{display:flex;flex-direction:column;gap:16px}
 .drinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .drinks button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}
 .drinks span{font-weight:400;font-size:13px;color:var(--mute)}
 #custom{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#custom label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px;min-width:0}
+#custom label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;min-width:0}
 #custom input{width:100%;color:var(--ink)}
 #custom button{grid-column:1/-1}
 #drinkList{list-style:none;margin:0;padding:0}
@@ -750,8 +753,9 @@ function drawBar(count){
       b.append(r);
     }
   }
-  b.append(svg('text',{x:180,y:40,'text-anchor':'middle',style:'font:900 30px var(--disp);fill:var(--ink)'},goal?`${count}/${goal}`:String(count)));
+  b.append(svg('text',{x:180,y:40,'text-anchor':'middle',style:'font:900 35px var(--disp);fill:var(--ink)'},goal?`${count}/${goal}`:String(count)));
   lastPlates=count;
+  document.documentElement.style.setProperty('--lit',(.45+.55*Math.min(1,count/(goal||4))).toFixed(2));
 }
 
 function drawLine(node,pts,empty){
@@ -1053,7 +1057,7 @@ $('custom').onsubmit=e=>{e.preventDefault();const ml=+$('bMl').value,abv=+$('bAb
 $('bWhen').onchange=drinksRender;
 $('beerBtn').onclick=()=>{
   const on=document.body.classList.toggle('beer');
-  $('beerBtn').textContent=on?'🏋️ Volver al gym':'🍺 Modo Bulking Beer';
+  $('beerBtn').textContent=on?'🏋️ Gym':'🍺 Beer';$('beerBtn').setAttribute('aria-label',on?'Volver al gym':'Modo Bulking Beer');
   document.querySelector('h1').textContent=on?'Bulking Beer':'Bulking ma yi';
   render();scrollTo(0,0);
 };
@@ -1063,5 +1067,106 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 gallery();
 start().catch(()=>{$('status').textContent='No se han podido cargar tus datos. Vuelve a abrir la app.'});
 </script>
+<style>
+/* ===== Capa de diseño: cuadrícula 8, escala tipográfica, fondo, vidrio y luz ===== */
+:root{
+  --s05:4px;--s1:8px;--s2:16px;--s3:24px;--s4:32px;
+  --t-xs:12px;--t-s:14px;--t-m:16px;--t-l:20px;--t-xl:24px;--t-2xl:32px;--t-3xl:48px;
+  --r1:8px;--r2:16px;--r3:24px;
+  --mute:#c6b4ba;
+  --glow1:203,58,95;--glow2:123,26,50;--glow3:227,173,85;
+  --glass:rgba(30,17,22,.56);--fill:rgba(255,255,255,.07);--edge:rgba(255,255,255,.12);
+}
+body.beer{--glow1:217,154,43;--glow2:110,71,8;--glow3:247,210,122;--glass:rgba(34,24,9,.60)}
+html{background:var(--bg)}
+
+/* imagen a pantalla completa */
+body{background:transparent;font:var(--t-m)/24px var(--body)}
+body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,12,14,.48),rgba(18,12,14,0) 16%,rgba(18,12,14,0) 40%,rgba(18,12,14,.40)),url(fondo.webp) center top/cover no-repeat}
+body.beer::before{filter:hue-rotate(48deg) saturate(.9)}
+/* luz ambiental: se enciende según los días de esta semana */
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:var(--lit,.45);transition:opacity .8s;
+  background:radial-gradient(64% 32% at 0% 32%,rgba(var(--glow1),.48),transparent 72%),
+    radial-gradient(72% 40% at 100% 64%,rgba(var(--glow1),.32),transparent 72%),
+    radial-gradient(96% 32% at 40% 104%,rgba(var(--glow3),.24),transparent 72%)}
+
+/* escala tipográfica */
+h1{font-size:var(--t-3xl);line-height:48px}
+header h1{font-size:var(--t-3xl);text-shadow:0 4px 24px rgba(0,0,0,.64)}
+h2{font-size:var(--t-xl);line-height:32px}
+.mute{font-size:var(--t-s);line-height:20px}
+.stats .big,.tiles .big{font-size:var(--t-2xl);line-height:40px}
+#nudge{text-align:center;font-size:var(--t-l);line-height:24px;font-weight:600;text-wrap:balance}
+nav button,.chips button{font-size:var(--t-s);line-height:20px}
+.fields label,#kform label,#custom label,.drinks span{font-size:var(--t-s);line-height:20px}
+.fields input{font-size:var(--t-l)}
+.mrow{font-size:var(--t-s);line-height:20px}
+.weeks text,#chart text,#bwchart text{font:var(--t-xs) var(--body)}
+#gallery button{font-size:var(--t-xs);line-height:16px}
+#gallery small{font-size:var(--t-xs);line-height:16px}
+
+/* cuadrícula de 8 puntos */
+main{max-width:520px;padding:var(--s2) var(--s2) 112px;gap:var(--s2)}
+.card{padding:var(--s2);gap:var(--s2);border-radius:var(--r3)}
+button,input,select{min-height:48px;padding:var(--s1) var(--s2);border-radius:var(--r2);line-height:24px}
+.row{gap:var(--s1)}
+header{min-height:48px}
+.fields,#kform,#custom,.tiles,.drinks,.chips,.cal{gap:var(--s1)}
+.fields label,#kform label,#custom label{gap:var(--s05)}
+.chips button{padding:var(--s1) var(--s05)}
+#gallery{gap:var(--s1)}
+#gallery button{padding:var(--s1) var(--s05);gap:var(--s05)}
+.cal button{min-height:40px;padding:0;border-radius:var(--r1)}
+.mrow{grid-template-columns:80px 1fr 32px;gap:var(--s1)}
+.bar,.ach .bar{height:8px;border-radius:var(--r1)}
+.ach{grid-template-columns:48px 1fr;gap:var(--s2)}
+.ach .bar{margin-top:var(--s05)}
+.disc{width:48px;height:48px;border-width:16px}
+.item{padding-top:var(--s1)}
+#sets li,#drinkList li{padding:var(--s1) 0;gap:var(--s1)}
+#sets button{padding:var(--s1) var(--s2)}
+summary{padding:var(--s1) 0;line-height:24px}
+#preview{gap:var(--s1)}
+#dur{width:96px}
+
+/* jerarquía visual: imagen y título, luego la semana y la acción, luego lo demás */
+.hero{height:232px;margin-bottom:-16px}
+.lead{gap:var(--s2);padding-top:var(--s2)}
+.primary{min-height:56px;font:900 var(--t-xl)/32px var(--disp);padding:var(--s1) var(--s2)}
+.primary,#add:not(:disabled){background:linear-gradient(180deg,#a3284a,#7b1a32);border-color:rgba(255,255,255,.20);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 32px rgba(var(--glow1),.40)}
+body.beer .primary{background:var(--wine)}
+.primary.done{background:var(--fill);border-color:var(--yellow);color:var(--yellow);box-shadow:none}
+#beerBtn{flex:none;font-size:var(--t-s);line-height:20px;border-radius:var(--r3);white-space:nowrap}
+.goalrow select{width:auto;font-size:var(--t-s)}
+.quiet h2{font-size:var(--t-l);line-height:24px}
+
+/* vidrio en capas: 1 tarjetas, 2 controles dentro, 3 menú y avisos flotando */
+.card{background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 32px rgba(0,0,0,.32)}
+.card.quiet{background:rgba(24,14,18,.48);box-shadow:none;border-color:rgba(255,255,255,.08)}
+button,input,select{background:var(--fill);border-color:var(--edge)}
+select option{background:#1d1417;color:var(--ink)}
+#beerBtn{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+nav{position:fixed;z-index:5;left:var(--s2);right:var(--s2);bottom:calc(var(--s2) + env(safe-area-inset-bottom));max-width:488px;margin:auto;
+  padding:var(--s1);gap:var(--s05);border-radius:var(--r3);background:rgba(30,17,22,.64);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 48px rgba(0,0,0,.56)}
+nav button{padding:var(--s1) var(--s05);background:transparent;border-color:transparent}
+nav button[aria-selected="true"]{background:var(--wine);border-color:rgba(255,255,255,.20);box-shadow:0 0 24px rgba(var(--glow1),.48)}
+.chips button[aria-pressed="true"],.cal button.went{background:var(--wine);border-color:var(--red);color:#fff}
+#toast{z-index:6;bottom:calc(96px + env(safe-area-inset-bottom));padding:var(--s2);border-radius:var(--r2);line-height:24px;box-shadow:0 16px 32px rgba(0,0,0,.48)}
+body.beer #toast{bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+
+/* luz sobre lo conseguido */
+#barbell rect:not([fill="none"]):not([fill="var(--mute)"]){filter:drop-shadow(0 0 6px rgba(var(--glow1),.64))}
+.bar i{box-shadow:0 0 16px var(--yellow)}
+
+@media (max-height:700px){.hero{height:160px}}
+@media (prefers-reduced-motion:reduce){body::after{transition:none}}
+@media (prefers-reduced-transparency:reduce){.card,.card.quiet,nav,#beerBtn{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
 </body>
 </html>
