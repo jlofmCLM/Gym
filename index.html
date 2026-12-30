@@ -384,7 +384,7 @@ const AREA={Pecho:['press banca con mancuernas','press inclinado con mancuernas'
   Espalda:['remo con mancuerna','jalón al pecho','remo en polea','remo en máquina','dominadas asistidas','lumbar en máquina','remo con barra','peso muerto','pájaros en máquina'],
   Piernas:['sentadilla goblet','zancadas con mancuernas','prensa de piernas','extensión de cuádriceps','curl femoral','aductores','gemelos en máquina','sentadilla en multipower','sentadilla'],
   'Glúteo':['peso muerto rumano','patada de glúteo','abductores','hip thrust'],Hombro:['press militar con mancuernas','elevaciones laterales','press de hombro','press militar','face pull'],
-  Brazos:['curl con mancuernas','curl martillo con mancuernas','extensión de tríceps con mancuerna','tríceps en polea','bíceps en polea','bíceps en máquina','curl de bíceps','fondos en máquina'],Abdomen:['máquina de abdominales']};
+  Brazos:['curl con mancuernas','curl martillo con mancuernas','extensión de tríceps con mancuerna','press de tríceps sentado','tríceps en polea','bíceps en polea','bíceps en máquina','curl de bíceps','fondos en máquina'],Abdomen:['máquina de abdominales']};
 const STAND='b:52,92 53,73 52,55';
 MACHINES.push(
 ['Press banca con mancuernas',4,'Baja hasta la altura del pecho y sube sin chocar las mancuernas.',['pad:24,68 78,68','f:32,72 32,94','f:70,72 70,94','b:62,61 80,68 80,92','b:62,61 34,61'],['b:34,61 44,72 42,54|34,61 35,45 36,28','d:42,54|36,28'],'22,60|22,60'],
@@ -395,13 +395,14 @@ MACHINES.push(
 ['Curl con mancuernas',4,'Codos pegados al cuerpo y sin balanceo.',[STAND,'b:52,55 54,29'],['b:54,29 55,49 68,65|54,29 55,49 67,34','d:68,65|67,34'],'55,19|55,19'],
 ['Curl martillo con mancuernas',4,'Palmas mirándose, como si cogieras un martillo. Codos pegados y sin balanceo.',[STAND,'b:52,55 54,29'],['b:54,29 55,49 68,65|54,29 55,49 67,34','d:68,65|67,34'],'55,19|55,19'],
 ['Extensión de tríceps con mancuerna',4,'Codo apuntando arriba; solo se mueve el antebrazo.',[STAND,'b:52,55 54,34'],['b:54,34 52,18 41,26|54,34 52,18 52,5','d:41,26|52,5'],'60,26|60,26'],
+['Press de tríceps sentado',4,'Espalda apoyada y una mancuerna con las dos manos. Baja por detrás de la cabeza sin abrir los codos y sube.',['pad:44,67 66,67','pad:44,40 44,64','f:49,71 49,94','f:61,71 61,94','b:52,62 72,62 74,93','b:52,62 54,36'],['b:54,36 52,20 41,28|54,36 52,20 52,7','d:41,28|52,7'],'60,28|60,28'],
 ['Remo con mancuerna',4,'Espalda plana. Lleva el codo hacia la cadera.',['pad:40,67 96,67','f:48,71 48,94','f:90,71 90,94','b:44,50 58,62 44,63','b:44,50 36,70 38,92','b:44,50 70,44','b:70,44 77,55 82,65'],['b:70,44 69,58 68,74|70,44 55,39 60,53','d:68,74|60,53'],'80,40|80,40'],
 ['Sentadilla goblet',4,'Mancuerna pegada al pecho y rodillas en línea con los pies.',[],['b:64,93 64,73 60,54|64,93 76,73 48,73','b:60,54 62,30|48,73 58,50','b:62,30 67,43 72,36|58,50 63,63 68,56','d:72,36|68,56'],'64,20|65,40'],
 ['Zancadas con mancuernas',4,'Baja en vertical; la rodilla trasera casi toca el suelo.',[],['b:74,93 67,72 57,52 49,73 40,93|74,93 74,73 56,70 51,89 36,91','b:57,52 58,28|56,70 57,46','b:58,28 58,44 58,60|57,46 57,62 57,78','d:58,60|57,78'],'59,18|58,36'],
 ['Peso muerto rumano',4,'Cadera atrás, espalda recta y mancuernas pegadas a las piernas.',[],['b:62,93 60,73 58,52|62,93 61,73 50,56','b:58,52 60,28|50,56 73,45','b:60,28 61,43 62,58|73,45 72,60 71,76','d:62,58|71,76'],'61,18|82,40'],
 );
 const num1=v=>v.toFixed(1);
-const SINGLE=['Remo con mancuerna','Extensión de tríceps con mancuerna','Sentadilla goblet'];
+const SINGLE=['Press de tríceps sentado','Remo con mancuerna','Extensión de tríceps con mancuerna','Sentadilla goblet'];
 const pair=k=>byName(k)?.[1]===4&&!SINGLE.includes(byName(k)[0]);
 const byName=k=>MACHINES.find(m=>m[0].toLowerCase()===k);
 const assisted=k=>byName(k)?.[1]===1;
@@ -453,7 +454,7 @@ const MUSCLES={
 'Press banca con mancuernas':[['62,61','34,61',.55,1]],'Press inclinado con mancuernas':[['60,66','38,44',.55,1]],
 'Aperturas con mancuernas':[['60,62','34,68',0,.45],['60,62','86,68',0,.45]],
 'Press militar con mancuernas':[['60,40','42,44',0,.6],['60,40','78,44',0,.6]],'Elevaciones laterales':[['60,40','49,53',0,.7],['60,40','71,53',0,.7]],
-'Curl con mancuernas':[['54,29','55,49',0,1]],'Curl martillo con mancuernas':[['54,29','55,49',0,1]],'Extensión de tríceps con mancuerna':[['54,34','52,18',0,1]],'Remo con mancuerna':[['44,50','70,44',.3,.95]],
+'Curl con mancuernas':[['54,29','55,49',0,1]],'Curl martillo con mancuernas':[['54,29','55,49',0,1]],'Extensión de tríceps con mancuerna':[['54,34','52,18',0,1]],'Remo con mancuerna':[['44,50','70,44',.3,.95]],'Press de tríceps sentado':[['54,36','52,20',0,1]],
 'Sentadilla goblet':[['64,73','60,54',0,1]],'Zancadas con mancuernas':[['67,72','57,52',0,1]],'Peso muerto rumano':[['60,73','58,52',0,1]],'Fondos en máquina':[['42,42','28,50',0,1]],'Bíceps en máquina':[['42,42','62,55',0,.9]],
 };
 const FRONT=['Cruce de poleas','Dominadas asistidas','Fondos asistidos','Contractora','Aductores','Abductores','Pájaros en máquina','Aperturas con mancuernas','Press militar con mancuernas','Elevaciones laterales'];
